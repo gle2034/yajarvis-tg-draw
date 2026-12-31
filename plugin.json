@@ -1,0 +1,65 @@
+{
+  "id": "tg-draw",
+  "name": "Картинки в Telegram",
+  "version": "1.4.0",
+  "description": "Рисует картинку по голосовой просьбе и присылает её в Telegram (Cloudflare Workers AI или Pollinations).",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "min_core": "0.11.9",
+  "category": "assistant",
+  "icon": "link",
+  "provides": [
+    "tools",
+    "commands"
+  ],
+  "permissions": [
+    "tools",
+    "commands",
+    "network",
+    "timers"
+  ],
+  "network_allow": [
+    "api.telegram.org",
+    "api.cloudflare.com",
+    "gen.pollinations.ai",
+    "image.pollinations.ai"
+  ],
+  "settings": [
+    {
+      "key": "bot_token",
+      "label": "Токен Telegram-бота",
+      "type": "password",
+      "default": "",
+      "required": true,
+      "hint": "Из @BotFather. Боту нужно хотя бы раз нажать Start."
+    },
+    {
+      "key": "chat_id",
+      "label": "Telegram chat_id",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    {
+      "key": "cf_account",
+      "label": "Cloudflare Account ID",
+      "type": "text",
+      "default": "",
+      "hint": "Если заполнены ID и токен Cloudflare, картинки рисует он."
+    },
+    {
+      "key": "cf_token",
+      "label": "Cloudflare API Token (Workers AI)",
+      "type": "password",
+      "default": ""
+    },
+    {
+      "key": "api_key",
+      "label": "Ключ Pollinations (запасной вариант)",
+      "type": "password",
+      "default": "",
+      "hint": "enter.pollinations.ai. Без ключа используется старый анонимный адрес, он может не работать."
+    }
+  ]
+}
