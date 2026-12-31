@@ -1,0 +1,72 @@
+{
+  "id": "tg-draw",
+  "name": "Картинки в Telegram",
+  "version": "1.5.1",
+  "description": "Рисует картинку по голосовой просьбе и присылает её в Telegram (Cloudflare Workers AI или Pollinations).",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "min_core": "0.11.9",
+  "category": "assistant",
+  "icon": "link",
+  "provides": [
+    "tools",
+    "commands"
+  ],
+  "permissions": [
+    "tools",
+    "commands",
+    "network",
+    "timers"
+  ],
+  "network_allow": [
+    "api.telegram.org",
+    "api.cloudflare.com",
+    "gen.pollinations.ai",
+    "image.pollinations.ai"
+  ],
+  "settings": [
+    {
+      "key": "bot_token",
+      "label": "Токен Telegram-бота",
+      "type": "password",
+      "default": "",
+      "required": true,
+      "hint": "В @BotFather создайте бота командой /newbot, скопируйте токен и нажмите Start в своём боте.\nКак включить VPN: зайдите в плагин VPN, подключите подписку и сервер, пролистайте вниз до «Через VPN» и чуть ниже, в подразделе «Отдельные плагины», выберите «Картинки в Telegram»."
+    },
+    {
+      "key": "chat_id",
+      "label": "Telegram chat_id",
+      "type": "text",
+      "default": "",
+      "required": true,
+      "hint": "Ваш chat_id покажет @userinfobot."
+    },
+    {
+      "key": "cf_account",
+      "label": "Cloudflare Account ID",
+      "type": "text",
+      "default": "",
+      "hint": "dash.cloudflare.com → Workers AI → Use REST API → скопируйте Account ID. Если заполнены ID и токен Cloudflare, картинки рисует он."
+    },
+    {
+      "key": "cf_token",
+      "label": "Cloudflare API Token (Workers AI)",
+      "type": "password",
+      "default": "",
+      "hint": "Там же создайте токен Workers AI и вставьте сюда.\nЧтобы нарисовать картинку, скажите Джарвису: «Нарисуй/сгенерируй изображение <описание изображения>»."
+    },
+    {
+      "key": "api_key",
+      "label": "Ключ Pollinations (запасной вариант)",
+      "type": "password",
+      "default": "",
+      "hint": "enter.pollinations.ai. Без ключа используется старый анонимный адрес, он может не работать."
+    }
+  ],
+  "author": "gle2034",
+  "homepage": "https://github.com/gle2034/yajarvis-tg-draw",
+  "types": [
+    "tools"
+  ]
+}
